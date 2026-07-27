@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: flask-pod
+spec:
+  containers:
+  - name: flask-container
+    image: nickjons/flask-app:v1
+    ports:
+    - containerPort: 5000
