@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: flask-container
-        image: nickjons/flask-app:v13
+        image: nickjons/flask-k8s-app:latest
         ports:
         - containerPort: 5000
         env:
