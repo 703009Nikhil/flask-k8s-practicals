@@ -32,3 +32,14 @@ jobs:
       - name: Build Docker image
         run: |
           docker build -t flask-k8s-app .
+
+      - name: Login to Docker Hub
+        run: echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u ${{ secrets.DOCKER_USERNAME }} --password-stdin
+
+      - name: Push Docker image
+        run: |
+          docker tag flask-k8s-app ${{ secrets.DOCKER_USERNAME }}/flask-k8s-app:latest
+          docker push ${{ secrets.DOCKER_USERNAME }}/flask-k8s-app:latest
+
+
+
