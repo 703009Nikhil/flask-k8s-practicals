@@ -58,9 +58,9 @@ jobs:
 
       - name: Configure Kubeconfig
         run: |
-          if (!(Test-Path "$HOME\.kube")) { mkdir "$HOME\.kube" }
-          echo "${{ secrets.KUBECONFIG_DATA }}" | base64 --decode > "$HOME\.kube\config"
-        shell: pwsh
+          if (!(Test-Path "$env:USERPROFILE\.kube")) { mkdir "$env:USERPROFILE\.kube" }
+          [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String("${{ secrets.KUBECONFIG_DATA }}")) | Out-File "$env:USERPROFILE\.kube\config" -Encoding utf8
+        shell: powershell
 
       - name: Deploy to Kubernetes
         run: |
