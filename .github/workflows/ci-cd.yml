@@ -45,7 +45,7 @@ jobs:
           docker push ${{ secrets.DOCKER_USERNAME }}/flask-k8s-app:latest
 
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted   # 👈 yaha change kiya hai
     needs: build
     steps:
       - name: Checkout code
