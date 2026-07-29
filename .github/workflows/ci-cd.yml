@@ -58,8 +58,9 @@ jobs:
 
       - name: Configure Kubeconfig
         run: |
-          mkdir -p $HOME/.kube
-          echo "${{ secrets.KUBECONFIG_DATA }}" | base64 --decode > $HOME/.kube/config
+          if (!(Test-Path "$HOME\.kube")) { mkdir "$HOME\.kube" }
+          echo "${{ secrets.KUBECONFIG_DATA }}" | base64 --decode > "$HOME\.kube\config"
+        shell: pwsh
 
       - name: Deploy to Kubernetes
         run: |
